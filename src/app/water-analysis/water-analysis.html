@@ -1,0 +1,25 @@
+<div style="text-align:center; margin-top:20px;">
+    <h1>{{ title() }}</h1>
+
+    <div style="padding: 2px; margin: 2px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+        <input type="date" [value]="date()" (input)="date.set($any($event.target).value)"
+            placeholder="Date" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="sourceAddress()" (input)="sourceAddress.set($any($event.target).value)" 
+            placeholder="Address" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="waterStatus()" (input)="waterStatus.set($any($event.target).value)" 
+            placeholder="Status" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="remarks()" (input)="remarks.set($any($event.target).value)"
+            placeholder="Remarks" style="flex: 1; min-width: 120px;">
+        <button (click)="addanalysis()" style="align-self: center;">Add</button>
+    </div>
+    <hr>
+
+    <div *ngFor="let item of analysis" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0;">
+        <input [value]="item.date" (input)="item.date = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.sourceAddress" (input)="item.sourceAddress= $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.waterStatus" (input)="item.waterStatus = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.remarks" (input)="item.remarks = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <button (click)="updateanalysis(item.id, item.date, item.sourceAddress, item.waterStatus, item.remarks)">Update</button>
+        <button (click)="deleteanalysis(item.id)">Delete</button>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+<div style="text-align:center; margin-top:20px;">
+    <h1>{{ title() }}</h1>
+
+    <div style="padding: 2px; margin: 2px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+        <input type="date" [value]="date()" (input)="date.set($any($event.target).value)"
+            placeholder="Date" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="patientName()" (input)="patientName.set($any($event.target).value)" 
+            placeholder="Name" style="flex: 1; min-width: 120px;">
+        <input type="number" [value]="age()" (input)="age.set($any($event.target).valueAsNumber)" 
+            placeholder="Age" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="gender()" (input)="gender.set($any($event.target).value)"
+            placeholder="Gender" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="animalType()" (input)="animalType.set($any($event.target).value)"
+            placeholder="Diagnosed w/" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="rabiesStatus()" (input)="rabiesStatus.set($any($event.target).value)"
+            placeholder="Treatment" style="flex: 1; min-width: 120px;">
+        <input type="text" [value]="treatmentGiven()" (input)="treatmentGiven.set($any($event.target).value)"
+            placeholder="Physician" style="flex: 1; min-width: 120px;">
+        <button (click)="addrabies()" style="align-self: center;">Add</button>
+    </div>
+    <hr>
+
+    <div *ngFor="let item of rabies" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0;">
+        <input [value]="item.date" (input)="item.date = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.patientName" (input)="item.patientName= $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input type="number" [value]="item.age" (input)="item.Age = $any($event.target).valueAsNumber" style="flex: 1; min-width: 100px;">
+        <input [value]="item.gender" (input)="item.gender = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.animalType" (input)="item.animalType = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.rabiesStatus" (input)="item.rabiesStatus = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <input [value]="item.treatmentGiven" (input)="item.treatmentGiven = $any($event.target).value" style="flex: 1; min-width: 100px;">
+        <button (click)="updaterabies(item.id, item.date, item.patientName, item.age, item.gender, item.animalType, item.rabiesStatus, item.treatmentGiven)">Update</button>
+        <button (click)="deleterabies(item.id)">Delete</button>
+    </div>
+</div>
